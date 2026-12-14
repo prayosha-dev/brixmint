@@ -1,0 +1,6 @@
+node_modules
+dist
+# Your projects, uploads and API keys stay on this computer only:
+data
+*.log
+.env

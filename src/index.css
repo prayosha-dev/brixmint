@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/*
+  Brixmint theme. Neutral graphite surfaces, mint used sparingly as the accent.
+  Surfaces (dark -> light): ink-950 app background, ink-900 panels, ink-850 inputs / raised,
+  ink-800 hover / selected, ink-700 borders, ink-600 strong borders.
+  The gray scale is redefined as a neutral (non-blue) text scale so every screen picks it up.
+*/
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --color-ink-950: #0b0c0e;
+  --color-ink-900: #111214;
+  --color-ink-850: #16171a;
+  --color-ink-800: #1c1d21;
+  --color-ink-700: #27282d;
+  --color-ink-600: #36373e;
+
+  --color-gray-50: #f7f7f8;
+  --color-gray-100: #ededef;
+  --color-gray-200: #dcdcdf;
+  --color-gray-300: #bdbdc3;
+  --color-gray-400: #93949c;
+  --color-gray-500: #6f7079;
+  --color-gray-600: #50515a;
+  --color-gray-700: #3a3b42;
+
+  --color-mint-50: #ecfdf5;
+  --color-mint-200: #a7f3d0;
+  --color-mint-300: #74e4b3;
+  --color-mint-400: #3fd394;
+  --color-mint-500: #22b578;
+  --color-mint-600: #179463;
+
+  /* Tighter, tool-like corners everywhere */
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+
+  /* Crisp elevation: hairline + soft drop, no glow */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 4px 12px -2px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 0 0 1px rgb(0 0 0 / 0.3), 0 12px 28px -8px rgb(0 0 0 / 0.6);
+  --shadow-xl: 0 0 0 1px rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.65);
+  --shadow-2xl: 0 0 0 1px rgb(0 0 0 / 0.35), 0 24px 64px -16px rgb(0 0 0 / 0.7);
+
+  --animate-bx-in: bx-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background: var(--color-ink-950);
+    color: var(--color-gray-200);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+  ::selection { background: rgb(63 211 148 / 0.28); color: #fff; }
+  :focus-visible { outline: 2px solid rgb(63 211 148 / 0.8); outline-offset: 2px; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: #2c2d33; border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background-color: #3a3b42; }
+  *::-webkit-scrollbar-track, *::-webkit-scrollbar-corner { background: transparent; }
+}
+
+@keyframes bx-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+
+/* Three-dot "working" indicator */
+@keyframes bx-pulse { 0%, 100% { opacity: .3 } 50% { opacity: 1 } }
+.bx-dots span { animation: bx-pulse 1.2s infinite; }
+.bx-dots span:nth-child(2) { animation-delay: .2s; }
+.bx-dots span:nth-child(3) { animation-delay: .4s; }
+
+/* Faint dot grid used behind the welcome screen */
+.bx-grid-bg {
+  background-image: radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, #000 30%, transparent 100%);
+}
+
+/* ---------- Brix mascot (src/components/Mascot.tsx) ----------
+   Transforms on SVG groups use the 16x16 viewBox units, so 1px = one sprite pixel.
+   steps() timing keeps the motion snappy like a pixel sprite. */
+.bx-mascot { overflow: visible; }
+.bx-mascot g { transform-box: view-box; }
+.bx-m-eyes-closed { opacity: 0; }
+.bx-m-leaf { transform-origin: 7.5px 4px; }
+
+.bx-mascot--idle .bx-m-eyes-open { animation: bx-blink-open 5s steps(1, end) infinite; }
+.bx-mascot--idle .bx-m-eyes-closed { animation: bx-blink-closed 5s steps(1, end) infinite; }
+@keyframes bx-blink-open { 0%, 100% { opacity: 1 } 92% { opacity: 0 } 95% { opacity: 1 } }
+@keyframes bx-blink-closed { 0%, 100% { opacity: 0 } 92% { opacity: 1 } 95% { opacity: 0 } }
+
+.bx-mascot--thinking .bx-m-top { animation: bx-bob .7s steps(1, end) infinite; }
+.bx-mascot--thinking .bx-m-leaf { animation: bx-sway 1.4s steps(1, end) infinite; }
+@keyframes bx-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-1px) } }
+@keyframes bx-sway { 0%, 100% { transform: rotate(-9deg) } 50% { transform: rotate(9deg) } }
+
+.bx-mascot--happy .bx-m-all { animation: bx-hop 1.6s steps(1, end) infinite; }
+@keyframes bx-hop {
+  0%, 55%, 100% { transform: translateY(0) }
+  62% { transform: translateY(-1px) }
+  68% { transform: translateY(-2px) }
+  76% { transform: translateY(-1px) }
+  82% { transform: translateY(0) }
+}
+
+.bx-mascot--error .bx-m-all { animation: bx-shake .45s steps(1, end) 2; }
+@keyframes bx-shake {
+  0%, 100% { transform: translateX(0) }
+  20%, 60% { transform: translateX(-1px) }
+  40%, 80% { transform: translateX(1px) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-mascot *, .bx-dots span { animation: none !important; }
+  .animate-bx-in { animation: none; }
+}
